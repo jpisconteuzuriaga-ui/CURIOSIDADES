@@ -1,0 +1,12 @@
+# Archivos de Windows y temporales
+desktop.ini
+Thumbs.db
+*.tmp
+*.bak
+
+# Archivos comprimidos o documentos internos que no son necesarios para la web
+*.rar
+*.xlsx
+*.xls
+*.docx
+*.doc
