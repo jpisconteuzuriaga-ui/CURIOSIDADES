@@ -1,4 +1,4 @@
-# Curiosidades, Detalles y Más
+﻿# Curiosidades, Detalles y Más
 
 Web local de la tienda **Curiosidades, Detalles y Más** de Barranca, Perú.
 
@@ -8,6 +8,7 @@ Web local de la tienda **Curiosidades, Detalles y Más** de Barranca, Perú.
 - `styles.css`: colores, tamaños, espacios y diseño responsive.
 - `productos.js`: lista editable de productos.
 - `script.js`: genera automáticamente las tarjetas y enlaces de WhatsApp.
+- `assets/`: imágenes con nombres simples para que carguen bien en GitHub Pages.
 - `imagenes/`: fotos reales del negocio.
 
 ## Cómo editar productos
@@ -22,7 +23,7 @@ Cada producto tiene esta forma:
   categoria: "Tazas 3D",
   descripcion: "Detalle dulce y útil para regalar.",
   precio: "Desde S/ 35.00",
-  imagen: "./imagenes/taza-snoopy.jpg",
+  imagen: "./assets/taza-snoopy.jpg",
 }
 ```
 
@@ -32,17 +33,17 @@ Puedes cambiar:
 - `categoria`: texto pequeño arriba del nombre.
 - `descripcion`: explicación corta.
 - `precio`: ejemplo `Desde S/ 25.00`, `PEN 59.00` o `Consultar precio`.
-- `imagen`: ruta de la foto dentro de la carpeta `imagenes`.
+- `imagen`: ruta de la foto dentro de la carpeta `assets`.
 
 Si todavía no tienes foto, usa:
 
 ```js
-imagen: "./imagenes/placeholder-catalogo.svg"
+imagen: "./assets/placeholder-catalogo.svg"
 ```
 
 ## Cómo cambiar fotos
 
-1. Copia la foto dentro de la carpeta `imagenes`.
+1. Copia la foto dentro de la carpeta `assets`.
 2. Usa nombres simples, por ejemplo:
 
 ```text
@@ -56,6 +57,12 @@ ramo-romantico.jpg
 
 ```js
 imagen: "./imagenes/peluche-stitch.jpg"
+```
+
+Para GitHub Pages es mejor usar:
+
+```js
+imagen: "./assets/peluche-stitch.jpg"
 ```
 
 ## WhatsApp
@@ -88,4 +95,5 @@ Antes de subir, revisa que no estés publicando archivos internos como Excel de 
 5. Guarda.
 6. GitHub te dará un enlace público.
 
-Las rutas ya están preparadas como relativas, por ejemplo `./imagenes/foto.jpg`, para funcionar en GitHub Pages.
+Las rutas ya están preparadas como relativas, por ejemplo `./assets/foto.jpg`, para funcionar en GitHub Pages.
+
