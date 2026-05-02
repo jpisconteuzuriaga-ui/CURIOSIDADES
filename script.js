@@ -1,87 +1,85 @@
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".main-nav");
+const data = window.TIENDA_DATA || TIENDA_DATA;
 
-const placeholderImage = "./imagenes/placeholder-catalogo.svg";
-
-function whatsappUrl(productName) {
-  const message = productName
-    ? `Hola, quiero consultar por: ${productName}`
-    : "Hola, quiero hacer una consulta sobre los productos de Curiosidades.";
-
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+function whatsappUrl(message) {
+  const text = message || "Hola, quiero hacer una consulta sobre los productos de Curiosidades";
+  return `https://wa.me/${data.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
 function safeText(value, fallback = "") {
   return value || fallback;
 }
 
-function createFeaturedCard(product) {
-  const card = document.createElement("article");
-  card.className = "product-card";
+function renderCategorias() {
+  const container = document.querySelector("#categorias-grid");
+  if (!container || !Array.isArray(data.categorias)) return;
 
-  card.innerHTML = `
-    <img src="${safeText(product.imagen, placeholderImage)}" alt="${safeText(product.nombre, "Producto de Curiosidades")}">
-    <div class="product-info">
-      <span>${safeText(product.categoria, "Producto")}</span>
-      <h3>${safeText(product.nombre, "Producto")}</h3>
-      <p>${safeText(product.descripcion, "Detalle disponible en tienda.")}</p>
-      <p class="product-price">${safeText(product.precio, "Consultar precio")}</p>
-      <a class="button button-soft whatsapp-product" href="${whatsappUrl(product.nombre)}" target="_blank" rel="noopener" data-product="${safeText(product.nombre, "Producto")}">Consultar</a>
-    </div>
-  `;
-
-  return card;
-}
-
-function createCatalogCard(product) {
-  const card = document.createElement("article");
-  const hasImage = Boolean(product.imagen);
-  card.className = hasImage ? "catalog-mini-card has-image" : "catalog-mini-card";
-
-  card.innerHTML = `
-    ${hasImage ? `<img src="${product.imagen}" alt="${safeText(product.nombre, "Producto de catálogo")}">` : ""}
-    <span>${safeText(product.categoria, "Catálogo")}</span>
-    <h3>${safeText(product.nombre, "Producto")}</h3>
-    <p>${safeText(product.descripcion, "Producto disponible en catálogo.")}</p>
-    <strong>${safeText(product.precio, "Consultar precio")}</strong>
-    <a class="button button-soft whatsapp-product" href="${whatsappUrl(product.nombre)}" target="_blank" rel="noopener" data-product="${safeText(product.nombre, "Producto")}">Consultar</a>
-  `;
-
-  return card;
-}
-
-function renderProducts() {
-  const featuredContainer = document.querySelector("#productos-destacados");
-  const catalogContainer = document.querySelector("#productos-catalogo");
-
-  if (featuredContainer && Array.isArray(productosDestacados)) {
-    featuredContainer.replaceChildren(...productosDestacados.map(createFeaturedCard));
-  }
-
-  if (catalogContainer && Array.isArray(productosCatalogo)) {
-    catalogContainer.replaceChildren(...productosCatalogo.map(createCatalogCard));
-  }
-}
-
-function wireGlobalLinks() {
-  document.querySelectorAll(".js-whatsapp-link").forEach((link) => {
-    link.href = whatsappUrl();
+  const cards = data.categorias.map((category) => {
+    const card = document.createElement("article");
+    card.className = "category-card";
+    card.innerHTML = `
+      <img src="${safeText(category.imagen, data.placeholderImage)}" alt="${safeText(category.nombre, "Categoria de regalos")}">
+      <div class="category-card-body">
+        <h3>${safeText(category.nombre, "Categoria")}</h3>
+        <p>${safeText(category.descripcion, "Consulta modelos disponibles por WhatsApp.")}</p>
+        <a class="button button-soft" href="${whatsappUrl(category.mensajeWhatsApp)}" target="_blank" rel="noopener">Consultar catálogo</a>
+      </div>
+    `;
+    return card;
   });
 
-  document.querySelectorAll(".js-catalog-link").forEach((link) => {
-    link.href = WHATSAPP_CATALOG_URL;
+  container.replaceChildren(...cards);
+}
+
+function renderProductosDestacados() {
+  const container = document.querySelector("#productos-destacados");
+  if (!container || !Array.isArray(data.productosDestacados)) return;
+
+  const cards = data.productosDestacados.slice(0, 8).map((product) => {
+    const price = product.tienePrecio && product.precioDesde
+      ? `Desde ${product.precioDesde}`
+      : "Consultar disponibilidad";
+
+    const card = document.createElement("article");
+    card.className = "product-card";
+    card.innerHTML = `
+      <img src="${safeText(product.imagen, data.placeholderImage)}" alt="${safeText(product.nombre, "Producto de Curiosidades")}">
+      <div class="product-info">
+        <span>${safeText(product.categoria, "Producto")}</span>
+        <h3>${safeText(product.nombre, "Producto")}</h3>
+        <p>${safeText(product.descripcion, "Modelo referencial sujeto a disponibilidad.")}</p>
+        <p class="product-price">${price}</p>
+        <a class="button button-soft" href="${whatsappUrl(product.mensajeWhatsApp || `Hola, quiero consultar por ${product.nombre}`)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </div>
+    `;
+    return card;
   });
 
-  document.querySelectorAll(".js-maps-link").forEach((link) => {
-    link.href = MAPS_URL;
+  container.replaceChildren(...cards);
+}
+
+function protectImages() {
+  document.querySelectorAll("img").forEach((image) => {
+    image.addEventListener("error", () => {
+      if (image.src.includes("placeholder-catalogo.svg")) return;
+      image.src = data.placeholderImage;
+      image.classList.add("image-fallback");
+    });
   });
 }
 
-function wireProductLinks() {
-  document.querySelectorAll(".whatsapp-product").forEach((link) => {
-    link.href = whatsappUrl(link.dataset.product);
-    link.target = "_blank";
-    link.rel = "noopener";
+function wireStaticLinks() {
+  document.querySelectorAll("[data-wa-message]").forEach((link) => {
+    link.href = whatsappUrl(link.dataset.waMessage);
+  });
+
+  document.querySelectorAll("[data-catalog-link]").forEach((link) => {
+    link.href = data.whatsappCatalogUrl;
+  });
+
+  document.querySelectorAll("[data-maps-link]").forEach((link) => {
+    link.href = data.mapsUrl;
   });
 }
 
@@ -99,6 +97,7 @@ if (menuButton && nav) {
   });
 }
 
-renderProducts();
-wireGlobalLinks();
-wireProductLinks();
+renderCategorias();
+renderProductosDestacados();
+wireStaticLinks();
+protectImages();

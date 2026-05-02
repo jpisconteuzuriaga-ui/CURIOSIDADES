@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Curiosidades | Detalles y Más</title>
-  <meta name="description" content="Curiosidades, Detalles y Más en Barranca, Perú. Regalos creativos, peluches, tazas 3D, termos, accesorios kawaii y detalles únicos.">
+  <meta name="description" content="Curiosidades, Detalles y Más en Barranca, Perú. Vitrina de regalos creativos, peluches, tazas 3D, termos, accesorios kawaii, papelería, carteras y detalles especiales.">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -20,8 +20,10 @@
 
     <nav class="main-nav" aria-label="Menú principal">
       <a href="#inicio">Inicio</a>
-      <a href="#categorias">Regalos</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#destacados">Productos</a>
       <a href="#ofertas">Ofertas</a>
+      <a href="#comprar">Cómo comprar</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </header>
@@ -30,137 +32,118 @@
     <section class="hero" id="inicio">
       <div class="hero-copy">
         <img class="hero-mark" src="./assets/isotipo.png" alt="" aria-hidden="true">
-        <p class="store-line">Curiosidades, Detalles y Más</p>
         <h1>Regalos bonitos para sorprender a quienes más quieres</h1>
-        <p class="hero-text">Encuentra peluches, tazas 3D, termos, accesorios kawaii y detalles únicos en Barranca.</p>
+        <p class="hero-text">Peluches, tazas 3D, termos, accesorios kawaii, papelería, carteras y detalles únicos en Barranca.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#catalogo">Ver productos</a>
-          <a class="button button-outline js-catalog-link" href="https://wa.me/c/51974498482" target="_blank" rel="noopener">Ver catálogo en WhatsApp</a>
-          <a class="button button-link js-whatsapp-link" href="https://wa.me/51974498482" target="_blank" rel="noopener">Consultar</a>
+          <a class="button button-primary" href="#categorias">Ver categorías</a>
+          <a class="button button-outline" href="https://wa.me/51974498482?text=Hola,%20quiero%20ver%20el%20cat%C3%A1logo%20actualizado%20de%20Curiosidades" data-catalog-link target="_blank" rel="noopener">Pedir catálogo por WhatsApp</a>
         </div>
       </div>
 
       <div class="hero-showcase" aria-label="Productos destacados de Curiosidades">
         <div class="showcase-main">
-          <!-- Reemplazar por foto real del catálogo: ./imagenes/hero-productos-curiosidades.jpg -->
-          <img src="./assets/hero-figuras.jpeg" alt="Regalos creativos de Curiosidades">
+          <!-- Reemplazar por foto real principal del catálogo si deseas otra imagen -->
+          <img src="./assets/hero-figuras.jpeg" alt="Figuras y regalos creativos de Curiosidades">
         </div>
         <div class="showcase-card showcase-card-one">
-          <!-- Reemplazar por foto real del catálogo: ./imagenes/categoria-tazas-termos.jpg -->
-          <img src="./assets/taza-snoopy.jpeg" alt="Tazas y termos kawaii">
+          <!-- Reemplazar por foto real de tazas o termos si deseas -->
+          <img src="./assets/taza-snoopy-rosa.jpeg" alt="Taza 3D Snoopy">
           <span>Tazas y termos</span>
         </div>
         <div class="showcase-card showcase-card-two">
-          <!-- Reemplazar por foto real del catálogo: ./imagenes/categoria-peluches.jpg -->
-          <img src="./assets/peluche-stitch.jpeg" alt="Peluches y detalles tiernos">
+          <!-- Reemplazar por foto real de peluches si deseas -->
+          <img src="./assets/peluche-stitch-sentado.jpeg" alt="Peluche Stitch">
           <span>Peluches y detalles</span>
         </div>
       </div>
     </section>
 
-    <section class="trust-strip" aria-label="Accesos rápidos">
-      <a class="trust-item js-catalog-link" href="https://wa.me/c/51974498482" target="_blank" rel="noopener">
+    <section class="trust-strip" aria-label="Accesos rapidos">
+      <a class="trust-item" href="https://wa.me/51974498482?text=Hola,%20quiero%20ver%20el%20cat%C3%A1logo%20actualizado%20de%20Curiosidades" data-catalog-link target="_blank" rel="noopener">
         <span>🎁</span>
-        <p>Ver catálogo de regalos</p>
+        <p>Regalos listos para sorprender</p>
       </a>
-      <a class="trust-item js-maps-link" href="https://www.google.com/maps/search/?api=1&query=Calle%20Lima%20680%2C%20Barranca%2C%20Per%C3%BA" target="_blank" rel="noopener">
+      <a class="trust-item" href="https://www.google.com/maps/place/Av.+Lima+680,+Barranca+15169/@-10.752163,-77.758644,856m/data=!3m2!1e3!4b1!4m6!3m5!1s0x910737ee6831fb45:0xc2c1dae622fc111!8m2!3d-10.752163!4d-77.758644!16s%2Fg%2F11snp_yjxx?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D" data-maps-link target="_blank" rel="noopener">
         <span>📍</span>
-        <p>Cómo llegar a la tienda</p>
+        <p>Tienda física en Barranca</p>
       </a>
-      <a class="trust-item js-whatsapp-link" href="https://wa.me/51974498482" target="_blank" rel="noopener">
+      <a class="trust-item" href="https://wa.me/51974498482?text=Hola,%20quiero%20consultar%20por%20WhatsApp" data-wa-message="Hola, quiero consultar por WhatsApp" target="_blank" rel="noopener">
         <span>💬</span>
-        <p>Atención por WhatsApp</p>
+        <p>Atención rápida por WhatsApp</p>
       </a>
     </section>
 
     <section class="section categories" id="categorias">
       <div class="section-heading centered">
-        <h2>Categorías favoritas de los Curiosos</h2>
-        <p>Regalos tiernos, útiles y creativos para cumpleaños, fechas especiales o un detalle inesperado.</p>
+        <h2>Categorías principales</h2>
+        <p>Elige una categoría y escríbenos para enviarte modelos, colores, precios y disponibilidad actual.</p>
       </div>
-
-      <div class="category-grid">
-        <a class="category-card" href="#catalogo">
-          <img src="./assets/peluche-stitch.jpeg" alt="Peluches y regalos tiernos">
-          <span>Peluches</span>
-        </a>
-        <a class="category-card" href="#catalogo">
-          <!-- Reemplazar por foto real del catálogo: ./imagenes/categoria-tazas-termos.jpg -->
-          <img src="./assets/taza-snoopy.jpeg" alt="Tazas y termos">
-          <span>Tazas 3D y termos</span>
-        </a>
-        <a class="category-card" href="#catalogo">
-          <img src="./assets/papeleria.png" alt="Papelería creativa">
-          <span>Papelería</span>
-        </a>
-        <a class="category-card" href="#catalogo">
-          <img src="./assets/pulsera-mariposa.jpeg" alt="Accesorios">
-          <span>Accesorios</span>
-        </a>
-        <a class="category-card category-icon-card" href="#catalogo-whatsapp">
-          <strong>🌹</strong>
-          <span>Ramos y rosas</span>
-        </a>
-        <a class="category-card category-icon-card" href="#catalogo-whatsapp">
-          <strong>🎒</strong>
-          <span>Mochilas y carteras</span>
-        </a>
-      </div>
+      <div class="category-grid" id="categorias-grid" aria-live="polite"></div>
     </section>
 
-    <section class="section spotlight">
-      <div class="spotlight-media">
-        <img src="./assets/taza-snoopy.jpeg" alt="Producto protagonista para regalar">
+    <section class="section featured" id="destacados">
+      <div class="section-heading">
+        <div>
+          <p class="store-line">Vitrina referencial</p>
+          <h2>Productos destacados</h2>
+        </div>
+        <p>Una selección corta para que veas el estilo de la tienda. Tenemos más modelos disponibles por WhatsApp.</p>
       </div>
-      <div class="spotlight-copy">
-        <p class="store-line">Producto protagonista</p>
-        <h2>El regalo perfecto para sorprender</h2>
-        <p>Detalles únicos, tiernos y creativos para cada ocasión. Ideal para armar un regalo especial con estilo kawaii.</p>
-        <a class="button button-primary whatsapp-product" href="https://wa.me/51974498482" data-product="Producto protagonista">Consultar disponibilidad</a>
+      <div class="product-grid" id="productos-destacados" aria-live="polite"></div>
+    </section>
+
+    <section class="section catalog-cta" id="catalogo">
+      <div class="catalog-cta-copy">
+        <h2>Tenemos más modelos disponibles en tienda</h2>
+        <p>Escríbenos por WhatsApp para enviarte el catálogo actualizado, confirmar precios y mostrarte opciones similares.</p>
       </div>
+      <a class="button button-primary" href="https://wa.me/51974498482?text=Hola,%20quiero%20que%20me%20env%C3%ADen%20el%20cat%C3%A1logo%20actualizado" data-wa-message="Hola, quiero que me envíen el catálogo actualizado" target="_blank" rel="noopener">Pedir catálogo actualizado</a>
     </section>
 
     <section class="section offers" id="ofertas">
       <div class="offer-panel">
         <div class="offer-copy">
-          <p class="store-line">Promoción especial</p>
-          <h2>Ofertas Día de la Madre</h2>
-          <p>Hasta 10% de descuento en regalos seleccionados.</p>
-          <div class="offer-actions">
-            <a class="button button-primary js-whatsapp-link" href="https://wa.me/51974498482" target="_blank" rel="noopener">Consultar ofertas</a>
-            <a class="button button-outline js-catalog-link" href="https://wa.me/c/51974498482" target="_blank" rel="noopener">Ver catálogo</a>
-          </div>
+          <p class="store-line">Promociones</p>
+          <h2>Ofertas especiales</h2>
+          <p>Consulta nuestras promociones disponibles por temporada.</p>
+          <a class="button button-primary" href="https://wa.me/51974498482?text=Hola,%20quiero%20consultar%20las%20ofertas%20disponibles" data-wa-message="Hola, quiero consultar las ofertas disponibles" target="_blank" rel="noopener">Consultar ofertas</a>
         </div>
-        <div class="offer-products" aria-label="Productos en oferta">
-          <!-- Reemplazar por foto real del catálogo: ./imagenes/oferta-dia-madre-productos.jpg -->
-          <img src="./assets/peluche-stitch.jpeg" alt="Peluche seleccionado para mamá">
-          <img src="./assets/cartera-negra.jpeg" alt="Detalle promocional">
-          <img src="./assets/taza-snoopy.jpeg" alt="Taza en promoción">
+        <div class="offer-media">
+          <!-- Reemplazar por foto limpia de productos en oferta si deseas -->
+          <img src="./assets/cupula-rosa-roja.jpeg" alt="Oferta especial de regalo decorativo">
         </div>
       </div>
     </section>
 
-    <section class="section featured" id="catalogo">
-      <div class="section-heading">
-        <div>
-          <p class="store-line">Catálogo</p>
-          <h2>Productos destacados</h2>
-        </div>
-        <p>Una selección de detalles para regalar con cariño, sorpresa y mucha personalidad.</p>
+    <section class="section how-to-buy" id="comprar">
+      <div class="section-heading centered">
+        <h2>Cómo comprar</h2>
+        <p>La web funciona como vitrina digital. La compra se coordina directamente por WhatsApp.</p>
       </div>
-
-      <div class="product-grid" id="productos-destacados" aria-live="polite"></div>
-
-      <div class="catalog-whatsapp" id="catalogo-whatsapp">
-        <div class="section-heading">
-          <div>
-            <p class="store-line">Catálogo de WhatsApp</p>
-            <h2>Más productos disponibles</h2>
-          </div>
-          <p>Estos productos fueron tomados de tu catálogo. Las fotos se pueden reemplazar luego por imágenes individuales del producto.</p>
-        </div>
-
-        <div class="catalog-mini-grid" id="productos-catalogo" aria-live="polite"></div>
+      <div class="steps-grid">
+        <article>
+          <span>1</span>
+          <h3>Elige una categoría o producto</h3>
+          <p>Mira las fotos referenciales y selecciona lo que te interesa.</p>
+        </article>
+        <article>
+          <span>2</span>
+          <h3>Escríbenos por WhatsApp</h3>
+          <p>Te enviamos más modelos, colores y opciones disponibles.</p>
+        </article>
+        <article>
+          <span>3</span>
+          <h3>Confirmamos disponibilidad</h3>
+          <p>Revisamos precio, stock, variantes y detalles del pedido.</p>
+        </article>
+        <article>
+          <span>4</span>
+          <h3>Coordina recojo o entrega</h3>
+          <p>Puedes recoger en tienda o consultar opciones de entrega.</p>
+        </article>
+      </div>
+      <div class="center-action">
+        <a class="button button-primary" href="https://wa.me/51974498482?text=Hola,%20quiero%20hacer%20un%20pedido%20por%20WhatsApp" data-wa-message="Hola, quiero hacer un pedido por WhatsApp" target="_blank" rel="noopener">Comprar por WhatsApp</a>
       </div>
     </section>
 
@@ -170,47 +153,53 @@
           <p class="store-line">Inspiración</p>
           <h2 id="galeria-title">Galería de detalles</h2>
         </div>
-        <p>Productos, publicaciones y piezas reales de Curiosidades, Detalles y Más.</p>
+        <p>Fotos reales de productos y recursos de Curiosidades, Detalles y Más.</p>
       </div>
-
       <div class="instagram-grid">
-        <img src="./assets/pulsera-mariposa.jpeg" alt="Pulsera mariposa">
-        <img src="./assets/detalle-accesorio.jpeg" alt="Detalle de accesorio">
-        <img src="./assets/bolsa-marca.png" alt="Bolsa de marca Curiosidades">
-        <img src="./assets/tarjeta-especial.png" alt="Tarjeta especial">
-        <img src="./assets/father-day-4.png" alt="Publicación de regalo">
-        <img src="./assets/tarjeta-madre.png" alt="Tarjeta día de la madre">
-        <img src="./assets/thank-you-card.png" alt="Tarjeta thank you">
-        <img src="./assets/portada-marca.png" alt="Portada de marca Curiosidades">
+        <img src="./assets/peluche-stitch-sentado.jpeg" alt="Peluche Stitch sentado">
+        <img src="./assets/taza-snoopy-rosa.jpeg" alt="Taza Snoopy rosa">
+        <img src="./assets/cartuchera-kuromi.jpeg" alt="Cartuchera Kuromi">
+        <img src="./assets/cartera-verde.jpeg" alt="Cartera verde">
+        <img src="./assets/tomatodo-hello-kitty-rosa.jpeg" alt="Tomatodo Hello Kitty rosa">
+        <img src="./assets/llaveros-peluche-kawaii.jpg" alt="Llaveros de peluche kawaii">
+        <img src="./assets/cupula-rosa-roja.jpeg" alt="Cúpula rosa roja">
+        <img src="./assets/maceta-pikachu.jpeg" alt="Maceta Pikachu">
       </div>
     </section>
 
-    <section class="contact" id="contacto">
-      <img class="contact-mark" src="./assets/isotipo.png" alt="" aria-hidden="true">
-      <div>
+    <section class="section location" id="contacto">
+      <div class="location-copy">
         <p class="store-line">Estamos en Barranca</p>
-        <h2>Visítanos en Curiosidades, Detalles y Más</h2>
+        <h2>Curiosidades, Detalles y Más</h2>
         <p>Calle Lima 680, Barranca, Perú</p>
-        <p>WhatsApp: 964 288 656</p>
+        <p>WhatsApp: +51 974 498 482</p>
+        <div class="location-actions">
+          <a class="button button-primary" href="https://wa.me/51974498482?text=Hola,%20estoy%20buscando%20un%20regalo%20especial" data-wa-message="Hola, estoy buscando un regalo especial" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="button button-outline" href="https://www.google.com/maps/place/Av.+Lima+680,+Barranca+15169/@-10.752163,-77.758644,856m/data=!3m2!1e3!4b1!4m6!3m5!1s0x910737ee6831fb45:0xc2c1dae622fc111!8m2!3d-10.752163!4d-77.758644!16s%2Fg%2F11snp_yjxx?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D" data-maps-link target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
       </div>
-      <div class="contact-actions">
-        <a class="button button-primary js-whatsapp-link" href="https://wa.me/51974498482" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
-        <a class="button button-outline js-catalog-link" href="https://wa.me/c/51974498482" target="_blank" rel="noopener">Ver catálogo</a>
+      <div class="map-placeholder">
+        <span>Mapa</span>
+        <p>Ubicación exacta configurada. Usa el botón “Cómo llegar” para abrir Google Maps.</p>
       </div>
+    </section>
+
+    <section class="final-cta">
+      <img src="./assets/isotipo.png" alt="" aria-hidden="true">
+      <h2>¿Buscas un regalo especial?</h2>
+      <p>Escríbenos y te ayudamos a encontrar el detalle ideal.</p>
+      <a class="button button-primary" href="https://wa.me/51974498482?text=Hola,%20estoy%20buscando%20un%20regalo%20especial" data-wa-message="Hola, estoy buscando un regalo especial" target="_blank" rel="noopener">Escribir por WhatsApp</a>
     </section>
   </main>
 
-  <a class="floating-whatsapp js-whatsapp-link" href="https://wa.me/51974498482" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+  <a class="floating-whatsapp" href="https://wa.me/51974498482?text=Hola,%20quiero%20hacer%20una%20consulta%20sobre%20los%20productos%20de%20Curiosidades" data-wa-message="Hola, quiero hacer una consulta sobre los productos de Curiosidades" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M19.1 4.9A9.7 9.7 0 0 0 3.9 16.5L3 21l4.6-1.2A9.7 9.7 0 0 0 19.1 4.9Zm-7.4 14.2a7.5 7.5 0 0 1-3.8-1l-.3-.2-2.7.7.7-2.6-.2-.3a7.5 7.5 0 1 1 6.3 3.4Zm4.1-5.6c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.6.1-.2.2-.6.7-.7.9-.1.1-.3.2-.5.1a6.1 6.1 0 0 1-3-2.6c-.2-.3 0-.4.1-.6l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.5 3.9.6.3 1.1.4 1.5.5.6.2 1.2.1 1.7.1.5-.1 1.3-.5 1.5-1 .2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3Z"/>
     </svg>
     <span>Escríbenos</span>
   </a>
 
-  <script src="./productos.js"></script>
+  <script src="./data.js"></script>
   <script src="./script.js"></script>
 </body>
 </html>
-
-
-
